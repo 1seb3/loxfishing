@@ -20,6 +20,14 @@ local EVENTS = {
 	"FishingCancel", -- ()
 	-- Fishing (server -> client)
 	"FishingEvent", -- (kind: string, payload: table?)
+
+	-- Shop and bag
+	"ShopRequest", -- client -> server: (action: string, arg: any)
+	"ShopResult", -- server -> client: (ok: boolean, message: string)
+
+	-- Routing
+	"RouteRequest", -- client -> server: (dest: "World" | "Camp" | "Menu")
+	"RouteStatus", -- server -> client: ("Leaving" | "Failed", detail: string?)
 }
 
 local FOLDER_NAME = "Remotes"

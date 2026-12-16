@@ -127,6 +127,21 @@ function Balance.fishValue(
 	return math.max(1, math.floor(value + 0.5))
 end
 
+-- Sell value of a stored fish. Recomputed from the record (not saved) so a
+-- balance change reprices old catches consistently.
+function Balance.recordValue(
+	baseValue: number,
+	baseSize: number,
+	size: number,
+	quality: string,
+	variants: { string }
+): number
+	return Balance.fishValue(baseValue, size / baseSize, quality, variants)
+end
+
+-- Most bait of one kind a player can carry.
+Balance.BAIT_CAP = 99
+
 export type SpotSpec = { at: number, resistance: number }
 
 -- Yank spots for a fish. `rand` returns uniform [0,1).

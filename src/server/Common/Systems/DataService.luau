@@ -21,6 +21,7 @@ local Common = ServerScriptService.Server.Common
 local ProfileStore = require(Common.Vendor.ProfileStore)
 local Template = require(Common.Data.Template)
 local Migrations = require(Common.Data.Migrations)
+local Admission = require(Common.Routing.Admission)
 
 -- Changing this name starts every player from scratch. Don't.
 local STORE_NAME = "PlayerData"
@@ -217,6 +218,11 @@ end
 function DataService.start()
 	local function onPlayerAdded(player: Player)
 		loadedEvents[player] = Instance.new("BindableEvent")
+		-- Joins that didn't come through our own routing are sent away
+		-- before their save data is touched.
+		if not Admission.admit(player) then
+			return
+		end
 		loadProfile(player)
 	end
 	Players.PlayerAdded:Connect(onPlayerAdded)

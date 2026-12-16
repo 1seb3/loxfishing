@@ -56,6 +56,12 @@ Template.data = {
 
 	-- Free-form flags for one-off discoveries and tutorials.
 	flags = {},
+
+	-- Server-only values (never replicated), e.g. the reserved-server access
+	-- code that keeps a player's camp the same server between visits.
+	hidden = {
+		campAccessCode = "",
+	},
 }
 
 -- Sections sent to the owning client. Anything not listed stays server-only.

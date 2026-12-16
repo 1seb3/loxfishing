@@ -111,4 +111,86 @@ function Build.button(props: {
 	return b
 end
 
+-- A centred paper window with a title and a close button. Returns the window
+-- and its content frame. Starts hidden; use Build.setOpen to show or hide.
+function Build.window(props: {
+	name: string,
+	title: string,
+	size: UDim2,
+	parent: Instance?,
+}): (Frame, Frame, TextButton)
+	local w = Build.panel({
+		name = props.name,
+		size = props.size,
+		position = UDim2.fromScale(0.5, 0.5),
+		anchor = Vector2.new(0.5, 0.5),
+		parent = props.parent,
+	})
+	w.Visible = false
+	local limit = Instance.new("UISizeConstraint")
+	limit.MinSize = Vector2.new(280, 220)
+	limit.Parent = w
+	Build.label({
+		name = "Title",
+		text = props.title,
+		size = UDim2.new(1, -100, 0, 40),
+		position = UDim2.new(0.5, 0, 0, 10),
+		anchor = Vector2.new(0.5, 0),
+		textSize = 30,
+		heading = true,
+		parent = w,
+	})
+	local close = Build.button({
+		name = "Close",
+		text = "x",
+		size = UDim2.new(0, 36, 0, 36),
+		position = UDim2.new(1, -12, 0, 12),
+		anchor = Vector2.new(1, 0),
+		parent = w,
+	})
+	local content = Instance.new("Frame")
+	content.Name = "Content"
+	content.BackgroundTransparency = 1
+	content.Size = UDim2.new(1, -32, 1, -72)
+	content.Position = UDim2.new(0, 16, 0, 58)
+	content.Parent = w
+	close.Activated:Connect(function()
+		w.Visible = false
+	end)
+	return w, content, close
+end
+
+-- A vertical scrolling list that grows with its rows.
+function Build.scrollList(parent: Instance, gap: number?): ScrollingFrame
+	local list = Instance.new("ScrollingFrame")
+	list.Name = "List"
+	list.BackgroundTransparency = 1
+	list.BorderSizePixel = 0
+	list.Size = UDim2.fromScale(1, 1)
+	list.CanvasSize = UDim2.new()
+	list.AutomaticCanvasSize = Enum.AutomaticSize.Y
+	list.ScrollingDirection = Enum.ScrollingDirection.Y
+	list.ScrollBarThickness = 6
+	list.ScrollBarImageColor3 = Theme.color.inkSoft
+	local layout = Instance.new("UIListLayout")
+	layout.Padding = UDim.new(0, gap or 6)
+	layout.SortOrder = Enum.SortOrder.LayoutOrder
+	layout.Parent = list
+	list.Parent = parent
+	return list
+end
+
+-- A plain row frame for lists.
+function Build.row(parent: Instance, height: number, order: number): Frame
+	local r = Instance.new("Frame")
+	r.Name = `Row{order}`
+	r.LayoutOrder = order
+	r.Size = UDim2.new(1, -8, 0, height)
+	r.BackgroundColor3 = Theme.color.paperDark
+	r.BorderSizePixel = 0
+	Build.corner(r, UDim.new(0, 8))
+	r.Parent = parent
+	return r
+end
+
 return Build

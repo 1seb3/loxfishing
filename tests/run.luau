@@ -219,6 +219,30 @@ test("minigame: yank rate limit", function()
 	eq(hits, Balance.MAX_YANKS_PER_SECOND)
 end)
 
+-- Routing / join gate (spec 13.3a)
+local Routing = require("../src/shared/Routing")
+
+test("join gate: no ticket (friend-follow) is refused", function()
+	eq(Routing.admits("World", 1, true, nil, nil), false)
+	eq(Routing.admits("World", 1, true, nil, 12345), false)
+end)
+
+test("join gate: matching ticket is admitted", function()
+	eq(Routing.admits("World", 1, true, { dest = "World", issued = 0 }, nil), true)
+	eq(Routing.admits("Camp", 7, true, { dest = "Camp", owner = 7, issued = 0 }, nil), true)
+end)
+
+test("join gate: wrong place or someone else's camp is refused", function()
+	eq(Routing.admits("Camp", 1, true, { dest = "World", issued = 0 }, nil), false)
+	eq(Routing.admits("Camp", 1, true, { dest = "Camp", owner = 2, issued = 0 }, nil), false)
+	eq(Routing.admits("World", 1, true, { dest = "Camp", owner = 1, issued = 0 }, nil), false)
+end)
+
+test("join gate: store outage never admits unknown sources", function()
+	eq(Routing.admits("World", 1, false, nil, nil), false)
+	eq(Routing.admits("World", 1, false, nil, 0), false)
+end)
+
 print(`{passed} passed, {failed} failed`)
 if failed > 0 then
 	error("tests failed")

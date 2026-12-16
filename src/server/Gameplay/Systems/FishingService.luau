@@ -245,7 +245,13 @@ local function completeCatch(player: Player, session: Session)
 		size = fish.size,
 		quality = fish.quality,
 		variants = fish.variants,
-		value = Balance.fishValue(def.baseValue, fish.sizeMult, fish.quality, fish.variants),
+		value = Balance.recordValue(
+			def.baseValue,
+			def.baseSize,
+			fish.size,
+			fish.quality,
+			fish.variants
+		),
 		newSpecies = result and result.newSpecies or false,
 		newQuality = result and result.newQuality or false,
 		newVariant = result and result.newVariant or false,

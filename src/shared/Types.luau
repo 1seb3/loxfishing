@@ -19,6 +19,7 @@ export type FishRecord = {
 	variants: { VariantId },
 	zoneId: string,
 	caughtAt: number, -- os.time()
+	kept: boolean?, -- player marked it to keep; excluded from "sell all"
 }
 
 -- Journal entry per species, kept independently of inventory.
@@ -65,6 +66,7 @@ export type PlayerProfile = {
 	quests: { [string]: any },
 	camp: { [string]: any },
 	flags: { [string]: boolean },
+	hidden: { campAccessCode: string },
 }
 
 return nil
