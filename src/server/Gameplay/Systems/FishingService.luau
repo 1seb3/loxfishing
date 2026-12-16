@@ -83,31 +83,36 @@ local function rootPart(player: Player): BasePart?
 	return character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
 end
 
--- Finds the fishing zone whose volume contains `point` (horizontally) and
--- returns it with the water surface height.
+-- Finds the fishing zone under `point` by casting down onto the tagged water
+-- parts, so any water shape works (boxes, or the island's triangle pieces).
+-- Returns the zone id and the water surface height.
+local zoneParams = RaycastParams.new()
+zoneParams.FilterType = Enum.RaycastFilterType.Include
+zoneParams.IgnoreWater = true
+local zoneListDirty = true
+
 local function zoneAt(point: Vector3): (string?, number?)
-	for _, part in CollectionService:GetTagged(Zones.TAG) do
-		if not part:IsA("BasePart") then
-			continue
-		end
-		local zoneId = part:GetAttribute("ZoneId")
-		if type(zoneId) ~= "string" or not Zones.byId[zoneId] then
-			continue
-		end
-		local localPoint = part.CFrame:PointToObjectSpace(point)
-		local half = part.Size / 2
-		if
-			math.abs(localPoint.X) <= half.X
-			and math.abs(localPoint.Z) <= half.Z
-			and math.abs(localPoint.Y) <= half.Y + 6
-		then
-			local top =
-				part.CFrame:PointToWorldSpace(Vector3.new(localPoint.X, half.Y, localPoint.Z))
-			return zoneId, top.Y
-		end
+	if zoneListDirty then
+		zoneParams.FilterDescendantsInstances = CollectionService:GetTagged(Zones.TAG)
+		zoneListDirty = false
 	end
-	return nil, nil
+	local hit = workspace:Raycast(point + Vector3.new(0, 12, 0), Vector3.new(0, -30, 0), zoneParams)
+	if not hit then
+		return nil, nil
+	end
+	local zoneId = hit.Instance:GetAttribute("ZoneId")
+	if type(zoneId) ~= "string" or not Zones.byId[zoneId] then
+		return nil, nil
+	end
+	return zoneId, hit.Position.Y
 end
+
+CollectionService:GetInstanceAddedSignal(Zones.TAG):Connect(function()
+	zoneListDirty = true
+end)
+CollectionService:GetInstanceRemovedSignal(Zones.TAG):Connect(function()
+	zoneListDirty = true
+end)
 
 local function clearBobber(session: Session)
 	if session.bobber then

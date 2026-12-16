@@ -19,7 +19,6 @@ local VisualStyleEngine = {}
 
 local grade: ColorCorrectionEffect
 local bloom: BloomEffect
-local atmosphere: Atmosphere
 local dof: DepthOfFieldEffect
 local rays: SunRaysEffect
 
@@ -88,10 +87,12 @@ local function apply()
 	grade.TintColor = p.tint
 	grade.Saturation = p.saturation
 	grade.Contrast = p.contrast
-	atmosphere.Haze = p.haze
-	atmosphere.Density = p.density
-	atmosphere.Color = p.atmosphereColor
-	atmosphere.Decay = p.decay
+	-- Classic distance fog (not Atmosphere): it fades the island into the
+	-- cream sky dome the way the art direction wants.
+	local fogEnd = 1000 - p.density * 800
+	Lighting.FogColor = p.atmosphereColor
+	Lighting.FogEnd = fogEnd
+	Lighting.FogStart = fogEnd * 0.15
 	bloom.Intensity = p.bloom
 
 	local q = qualityLevel()
@@ -110,9 +111,12 @@ function VisualStyleEngine.init()
 	bloom = effect("BloomEffect", "LoxBloom")
 	bloom.Size = 30
 	bloom.Threshold = 1.6
-	atmosphere = effect("Atmosphere", "LoxAtmosphere")
-	atmosphere.Offset = 0.1
-	atmosphere.Glare = 0.2
+	-- An Atmosphere disables classic fog, so none may exist.
+	for _, child in Lighting:GetChildren() do
+		if child:IsA("Atmosphere") then
+			child:Destroy()
+		end
+	end
 	dof = effect("DepthOfFieldEffect", "LoxDepth")
 	dof.FarIntensity = 0.12
 	dof.FocusDistance = 60
