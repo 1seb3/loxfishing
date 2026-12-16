@@ -7,4 +7,4 @@ realm = "shared"
 [dependencies]
 
 [server-dependencies]
-# ProfileStore = "loleris/profilestore@1"  # added in the data-layer step
+# ProfileStore is vendored in src/server/Common/Vendor (wally registry unreachable from CI sandbox)

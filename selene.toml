@@ -1,4 +1,5 @@
 std = "roblox"
+exclude = ["src/server/Common/Vendor/**"]
 
 [lints]
 global_usage = "deny"

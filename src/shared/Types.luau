@@ -46,6 +46,7 @@ export type PlayerProfile = {
 	schemaVersion: number,
 	money: number,
 	inventory: { FishRecord },
+	nextFishId: number,
 	journal: { [string]: JournalEntry },
 	stats: { [string]: number }, -- upgrade levels by stat id
 	bait: { [string]: number }, -- stock by bait id
@@ -53,7 +54,7 @@ export type PlayerProfile = {
 	lures: { [string]: boolean },
 	equipped: { rod: string, bait: string, lure: string },
 	cosmetics: { [string]: boolean },
-	profile: { displayName: string?, icon: string?, background: string?, bio: string? },
+	profile: { displayName: string, icon: string, background: string, bio: string },
 	privacy: {
 		allowFriendJoins: boolean,
 		appearOffline: boolean,
@@ -62,6 +63,8 @@ export type PlayerProfile = {
 		allowInvitations: boolean,
 	},
 	quests: { [string]: any },
+	camp: { [string]: any },
+	flags: { [string]: boolean },
 }
 
 return nil
