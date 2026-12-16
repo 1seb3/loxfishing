@@ -1,0 +1,29 @@
+{
+  "name": "LoxFishing-camp",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Shared": {
+        "$path": "src/shared"
+      }
+    },
+    "ServerScriptService": {
+      "Server": {
+        "$path": "src/places/camp/server",
+        "Common": {
+          "$path": "src/server/Common"
+        }
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Client": {
+          "$path": "src/places/camp/client",
+          "Common": {
+            "$path": "src/client/Common"
+          }
+        }
+      }
+    }
+  }
+}

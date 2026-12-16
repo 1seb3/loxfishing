@@ -1,0 +1,10 @@
+[package]
+name = "loxfishing/loxfishing"
+version = "0.1.0"
+registry = "https://github.com/UpliftGames/wally-index"
+realm = "shared"
+
+[dependencies]
+
+[server-dependencies]
+# ProfileStore = "loleris/profilestore@1"  # added in the data-layer step

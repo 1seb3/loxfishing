@@ -1,0 +1,29 @@
+{
+  "name": "LoxFishing-menu",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Shared": {
+        "$path": "src/shared"
+      }
+    },
+    "ServerScriptService": {
+      "Server": {
+        "$path": "src/places/menu/server",
+        "Common": {
+          "$path": "src/server/Common"
+        }
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Client": {
+          "$path": "src/places/menu/client",
+          "Common": {
+            "$path": "src/client/Common"
+          }
+        }
+      }
+    }
+  }
+}
