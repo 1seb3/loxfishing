@@ -4,7 +4,13 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Bootstrap = require(ReplicatedStorage.Shared.Bootstrap)
 
+local function systems(name: string): Instance?
+	local folder = script:FindFirstChild(name)
+	return folder and folder:FindFirstChild("Systems")
+end
+
 Bootstrap.run("world/server", {
-	script:FindFirstChild("Common") and (script :: any).Common:FindFirstChild("Systems"),
+	systems("Common"),
+	systems("Gameplay"),
 	script:FindFirstChild("Systems"),
 })

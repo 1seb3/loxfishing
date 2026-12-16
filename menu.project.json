@@ -21,6 +21,9 @@
           "$path": "src/places/menu/client",
           "Common": {
             "$path": "src/client/Common"
+          },
+          "UI": {
+            "$path": "src/client/UI"
           }
         }
       }

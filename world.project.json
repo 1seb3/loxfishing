@@ -12,6 +12,9 @@
         "$path": "src/places/world/server",
         "Common": {
           "$path": "src/server/Common"
+        },
+        "Gameplay": {
+          "$path": "src/server/Gameplay"
         }
       }
     },
@@ -21,6 +24,12 @@
           "$path": "src/places/world/client",
           "Common": {
             "$path": "src/client/Common"
+          },
+          "UI": {
+            "$path": "src/client/UI"
+          },
+          "Gameplay": {
+            "$path": "src/client/Gameplay"
           }
         }
       }

@@ -11,6 +11,15 @@ local EVENTS = {
 	"DataRequestSnapshot", -- client -> server: ask for the full snapshot once ready
 	"DataSnapshot", -- server -> client: { [section]: value }
 	"DataSection", -- server -> client: (section, value)
+
+	-- Fishing (client -> server)
+	"FishingEquip", -- (equip: boolean)
+	"FishingCast", -- (landing: Vector3)
+	"FishingReel", -- (down: boolean)
+	"FishingYank", -- ()
+	"FishingCancel", -- ()
+	-- Fishing (server -> client)
+	"FishingEvent", -- (kind: string, payload: table?)
 }
 
 local FOLDER_NAME = "Remotes"
